@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Description</key>
+	<string>Imports the Axios Client Sandbox kit pkg (built from a local clone by the parent recipe) into Munki. Requires the AppleContainer item (Apple's container tool, local.davinci.munki.AppleContainer), Apple silicon, and macOS 26 or later. Each user's sandbox image is built on their first run (about 1.5 GB, 5 to 15 minutes), not at install.</string>
+	<key>Identifier</key>
+	<string>com.davincid.munki.AxiosClientSandboxKit</string>
+	<key>Input</key>
+	<dict>
+		<key>MUNKI_REPO_SUBDIR</key>
+		<string>custom/Axios/%NAME%</string>
+		<key>NAME</key>
+		<string>AxiosClientSandbox</string>
+		<key>pkginfo</key>
+		<dict>
+			<key>catalogs</key>
+			<array>
+				<string>testing</string>
+			</array>
+			<key>category</key>
+			<string>Developer</string>
+			<key>description</key>
+			<string>Disposable PowerShell session per client tenant, with the Microsoft 365 and Azure admin modules. Run client-sandbox in Terminal. Each session is a fresh container that is deleted on exit, along with every sign-in token; only exports in ~/ClientSandbox/Out survive.</string>
+			<key>developer</key>
+			<string>Axios Technology Partners</string>
+			<key>display_name</key>
+			<string>Axios Client Sandbox</string>
+			<key>name</key>
+			<string>%NAME%</string>
+			<key>requires</key>
+			<array>
+				<string>AppleContainer</string>
+			</array>
+			<key>minimum_os_version</key>
+			<string>26.0</string>
+			<key>supported_architectures</key>
+			<array>
+				<string>arm64</string>
+			</array>
+			<key>unattended_install</key>
+			<true/>
+			<key>unattended_uninstall</key>
+			<true/>
+		</dict>
+	</dict>
+	<key>MinimumVersion</key>
+	<string>2.3</string>
+	<key>ParentRecipe</key>
+	<string>com.davincid.pkg.AxiosClientSandboxKit</string>
+	<key>Process</key>
+	<array>
+		<dict>
+			<key>Processor</key>
+			<string>MunkiPkginfoMerger</string>
+			<key>Arguments</key>
+			<dict>
+				<key>additional_pkginfo</key>
+				<dict>
+					<key>notes</key>
+					<string>Built from AxiosClientSandboxKit commit %kit_commit%.</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>Processor</key>
+			<string>MunkiImporter</string>
+			<key>Arguments</key>
+			<dict>
+				<key>pkg_path</key>
+				<string>%pkg_path%</string>
+				<key>repo_subdirectory</key>
+				<string>%MUNKI_REPO_SUBDIR%</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
