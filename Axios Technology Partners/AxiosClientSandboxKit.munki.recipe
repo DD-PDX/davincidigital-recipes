@@ -21,7 +21,7 @@
 			<key>category</key>
 			<string>Developer</string>
 			<key>description</key>
-			<string>Disposable PowerShell session per client tenant, with the Microsoft 365 and Azure admin modules. Run client-sandbox in Terminal. Each session is a fresh container that is deleted on exit, along with every sign-in token; only exports in ~/ClientSandbox/Out survive.</string>
+			<string>Disposable PowerShell session per client tenant, with the Microsoft 365 and Azure admin modules. Run client-sandbox in Terminal (add --browser for a sign-in browser inside the sandbox). Each session is a fresh container that is deleted on exit, along with every sign-in token; only exports in ~/ClientSandbox/Out survive.&lt;br&gt;&lt;br&gt;Documentation and source: &lt;a href="https://github.com/DD-PDX/AxiosClientSandboxKit"&gt;github.com/DD-PDX/AxiosClientSandboxKit&lt;/a&gt;</string>
 			<key>developer</key>
 			<string>Axios Technology Partners</string>
 			<key>display_name</key>
